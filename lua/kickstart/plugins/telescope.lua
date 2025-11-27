@@ -165,8 +165,6 @@ return {
       vim.keymap.set('n', '<Leader>ir', builtin.registers, { desc = 'Registers' })
       vim.keymap.set('n', '<Leader>i"', builtin.registers, { desc = 'Registers' })
 
-      -- [[ KUSTOMIZE ]] -----------------------------------------------------------------------------------------------
-
       -- [[ PROJECTS/FOLDERS/WORKSPACES ]] -----------------------------------------------------------------------------
 
       -- [[ SEARCH ]] --------------------------------------------------------------------------------------------------
@@ -185,6 +183,10 @@ return {
       vim.keymap.set('n', '<Leader>sT', builtin.tags, { desc = 'Search all tags' })
       vim.keymap.set('n', '<Leader>sv', '<Leader>v/', { desc = 'Search Repo', remap = true, silent = true })
       vim.keymap.set('n', '<Leader>sw', builtin.grep_string, { desc = 'Search word under cursor' })
+
+      -- [[ TOGGLES ]] -------------------------------------------------------------------------------------------------
+
+      -- [[ UI ]] ------------------------------------------------------------------------------------------------------
 
       -- [[ VCS ]] -----------------------------------------------------------------------------------------------------
       -- FIXME: Use 'on_attach' like gitsigns to allow it to be repo-specific

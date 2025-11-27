@@ -50,10 +50,9 @@ mapb('B', 'workbench.action.showAllEditors')
 mapb('c', 'workbench.action.closeActiveEditor')
 mapb('C', 'workbench.action.closeUnmodifiedEditors')
 mapb('d', 'workbench.action.closeEditorInAllGroups') -- similar to vim's buf(d)elete
-mapb('H', 'workbench.action.moveEditorLeftInGroup')
-mapb('J', 'workbench.action.moveEditorToFirstGroup')
-mapb('K', 'workbench.action.moveEditorToLastGroup')
-mapb('L', 'workbench.action.moveEditorRightInGroup')
+mapb('D', 'workbench.action.closeAllEditors')
+mapb('H', 'workbench.action.moveEditorToLeftGroup')
+mapb('L', 'workbench.action.moveEditorToRightGroup')
 mapb('n', 'workbench.action.nextEditorInGroup')
 mapb('o', 'workbench.action.closeOtherEditors')
 mapb('p', 'workbench.action.previousEditorInGroup')
@@ -87,6 +86,7 @@ mapw('H', 'workbench.action.moveActiveEditorGroupLeft')
 mapw('J', 'workbench.action.moveActiveEditorGroupDown')
 mapw('K', 'workbench.action.moveActiveEditorGroupUp')
 mapw('L', 'workbench.action.moveActiveEditorGroupRight')
+mapw('o', 'workbench.action.closeEditorsInOtherGroups')
 mapw('u', 'workbench.action.joinAllGroups') --  (u)nite all groups
 mapw('w', 'workbench.action.navigateEditorGroups')
 mapw('z', 'workbench.action.toggleMaximizeEditorGroup') --  (z)oom in/out or maximi(z)e
@@ -181,7 +181,7 @@ end
 maps('r', 'references-view.findReferences')
 
 -- [[ TOGGLE ]] --------------------------------------------------------------------------------------------------------
--- Editor-agnostic toggle keybinds go here while anything that is specific to VSCode should go in '<Leader>k'
+-- Editor-agnostic toggle keybinds go here while anything that is UI-specific should go in the UI map
 local mapt = function(key, cmd)
   vim.keymap.set(
     'n',
@@ -200,37 +200,32 @@ mapt('w', 'editor.action.toggleWordWrap')
 mapt('<Tab>', 'workbench.action.toggleTabsVisibility')
 
 -- [[ UI ]] ------------------------------------------------------------------------------------------------------------
--- Bindings specific to the VSCode application. VSCode seems to use Ctrl+K a lot
--- Other editor-agnostic toggle keybinds go in '<Leader>t'
-local mapu = function(key, cmd)
-  vim.keymap.set(
-    'n',
-    '<Plug>(leader-kustomize-map)' .. key,
-    '<Cmd>call VSCodeNotify("' .. cmd .. '")<CR>',
-    { remap = true }
-  )
+-- Using 'k' as the prefix as VSCode uses Ctrl+K for a lot of UI related customization
+-- Other editor-agnostic toggle keybinds go in the Toggle map
+local mapk = function(key, cmd)
+  vim.keymap.set('n', '<Plug>(leader-ui-map)' .. key, '<Cmd>call VSCodeNotify("' .. cmd .. '")<CR>', { remap = true })
 end
 
-mapu('b', 'workbench.action.toggleSidebarVisibility')
-mapu('B', 'workbench.action.toggleAuxiliaryBar')
-mapu('e', 'workbench.view.explorer')
-mapu('f', 'workbench.explorer.fileView.focus')
-mapu('x', 'workbench.view.extensions')
-mapu('o', 'outline.focus')
-mapu('p', 'workbench.action.togglePanel')
-mapu('P', 'workbench.action.toggleMaximizedPanel')
-mapu('s', 'workbench.action.toggleStatusbarVisibility')
-mapu('t', 'workbench.action.selectTheme')
-mapu('v', 'workbench.view.scm') -- version-control
-mapu('z', 'workbench.action.toggleZenMode')
-mapu(',', 'workbench.action.openSettings2') -- Similar to MacOS
-mapu('_', 'workbench.action.toggleMenuBar') -- Menus have underscores for selection
-mapu('>', 'breadcrumbs.toggle') -- breadcrumbs use '>' for separators
-mapu('`', 'workbench.action.terminal.toggleTerminal')
+mapk('b', 'workbench.action.toggleSidebarVisibility')
+mapk('B', 'workbench.action.toggleAuxiliaryBar')
+mapk('e', 'workbench.view.explorer')
+mapk('f', 'workbench.explorer.fileView.focus')
+mapk('x', 'workbench.view.extensions')
+mapk('o', 'outline.focus')
+mapk('p', 'workbench.action.togglePanel')
+mapk('P', 'workbench.action.toggleMaximizedPanel')
+mapk('s', 'workbench.action.toggleStatusbarVisibility')
+mapk('t', 'workbench.action.selectTheme')
+mapk('v', 'workbench.view.scm') -- version-control
+mapk('z', 'workbench.action.toggleZenMode')
+mapk(',', 'workbench.action.openSettings2') -- Similar to MacOS
+mapk('_', 'workbench.action.toggleMenuBar') -- Menus have underscores for selection
+mapk('>', 'breadcrumbs.toggle') -- breadcrumbs use '>' for separators
+mapk('`', 'workbench.action.terminal.toggleTerminal')
 
 -- Menu-like behavior use Ctrl maps
-mapu('<C-v>', 'workbench.action.quickOpenView')
-mapu('<C-l>', 'workbench.action.customizeLayout')
+mapk('<C-v>', 'workbench.action.quickOpenView')
+mapk('<C-l>', 'workbench.action.customizeLayout')
 
 -- [[ VCS ]] -----------------------------------------------------------------------------------------------------------
 local mapv = function(key, cmd)
