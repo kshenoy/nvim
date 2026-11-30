@@ -108,5 +108,8 @@ require 'custom.options' -- Expand/override kickstart's default
 require 'custom.keymaps'
 require 'custom.autocmds'
 
+-- [[ Local overrides ]]
+require 'local.settings'
+
 -- The line beneath this is called `modeline`. See `:help modeline`
 -- vim: ts=2 sts=2 sw=2 et
